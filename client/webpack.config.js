@@ -3,10 +3,10 @@ const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 module.exports = {
-  // Entry point
+  mode: 'production',
+
   entry: './src/index.jsx',
 
-  // Output configuration
   output: {
     path: path.resolve(__dirname, 'dist'),
     filename: 'app.[contenthash].js',
@@ -14,12 +14,10 @@ module.exports = {
     clean: true
   },
 
-  // File extensions
   resolve: {
     extensions: ['.js', '.jsx']
   },
 
-  // Babel and CSS loaders
   module: {
     rules: [
       {
@@ -44,18 +42,17 @@ module.exports = {
     ]
   },
 
-  // HTML plugin
   plugins: [
     new HtmlWebpackPlugin({
-      template: './public/index.html'
+      template: path.resolve(__dirname, 'public/index.html'),
+      filename: 'index.html',
+      inject: 'body'
     })
   ],
 
-  // Development server
   devServer: {
     port: 3000,
     historyApiFallback: true,
-
     proxy: [
       {
         context: ['/api'],
